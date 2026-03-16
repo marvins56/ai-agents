@@ -1,0 +1,67 @@
+name: gmaps-scraper
+version: 1.0.0
+display_name: Google Maps Scraper
+description: >
+  Scrapes business listings from Google Maps — extracts names, addresses,
+  phones, websites, and emails. Enriches results with website crawling,
+  email quality scoring, and MX verification. Works for any industry and location.
+
+author:
+  name: AI Studio Uganda
+  github: AI-Studio-Uganda
+
+capabilities:
+  - web-scraping
+  - email-extraction
+  - data-enrichment
+  - business-discovery
+tags:
+  - scraping
+  - google-maps
+  - leads
+  - email
+  - data
+  - business
+
+runtime: node
+entry: index.js
+port: 4001
+
+protocol:
+  heartbeat: GET /heartbeat
+  task: POST /task
+  chat: POST /chat
+
+models: []
+
+env:
+  required: []
+  optional:
+    PORT: 4001
+    MAX_RESULTS: 50
+    OUTPUT_MODE: json
+    WEBHOOK_URL: ""
+    DATABASE_URL: ""
+    DB_TABLE: scraped_businesses
+    ENGINE_URL: ""
+    AGENT_API_KEY: ""
+
+dependencies:
+  system:
+    - python3
+    - chromium
+  npm:
+    - express
+    - axios
+    - cheerio
+    - csv-parse
+    - dotenv
+  pip:
+    - playwright
+    - requests
+    - beautifulsoup4
+
+resources:
+  memory: 512MB
+  cpu: 1
+  gpu: false
